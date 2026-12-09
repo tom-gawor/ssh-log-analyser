@@ -8,11 +8,11 @@ def to_datetime(stamp, year=None):
     return datetime.strptime(f"{year} {stamp}", "%Y %b %d %H:%M:%S")
 
 
-def group_times_by_ip(failures):
+def group_times_by_ip(failures, year=None):
     """Return {ip: [datetime, ...]} with each list sorted oldest to newest."""
     times_by_ip = defaultdict(list)
     for failure in failures:
-        times_by_ip[failure["ip"]].append(to_datetime(failure["time"]))
+        times_by_ip[failure["ip"]].append(to_datetime(failure["time"], year))
     return {ip: sorted(times) for ip, times in times_by_ip.items()}
 
 
