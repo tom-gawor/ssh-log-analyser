@@ -31,7 +31,7 @@ def find_windows(times_by_ip, threshold, window_seconds):
             if span <= window_seconds:
                 hits[ip] = times[i]
                 break
-    return hits
+    return hitS
 
 
 def find_bursts(times_by_ip, threshold=10, window_seconds=60):
